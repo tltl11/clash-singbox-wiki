@@ -1,2 +1,4 @@
 *.yaml linguist-detectable
 *.yml linguist-detectable
+tools/** -linguist-vendored
+profiles/** -linguist-vendored
