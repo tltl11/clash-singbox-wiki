@@ -1,0 +1,252 @@
+# ------------------------------------------------------------------------------
+# DailiWiki 代理百科 · Mihomo 内核桌面端 TUN 虚拟网卡与防 DNS 泄漏参考配置
+# 文档站点: https://dailiwiki.com/docs/rule-set-dns/
+# 兼容环境: Clash Verge Rev / Mihomo Party / FlClash (Windows, macOS, Linux)
+# 协议兼容说明:
+#   - 推荐配合支持 AnyTLS / VLESS / IEPL 传输的标准订阅源使用:
+#     1. 多设备共享与不限时流量源 (筋斗云): https://dailiwiki.com/out/jdy
+#     2. 桌面 TUN 低延迟专线源 (Fly): https://dailiwiki.com/out/fly
+#     3. 开发者 AI / 原生 ISP 源 (寰宇云): https://dailiwiki.com/out/hyy
+# ------------------------------------------------------------------------------
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+global-client-fingerprint: chrome
+find-process-mode: always
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+tun:
+  enable: true
+  stack: mixed
+  auto-route: true
+  auto-redirect: true
+  auto-detect-interface: true
+  strict-route: true
+  mtu: 1500
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+  route-exclude-address:
+    - 192.168.0.0/16
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "+.push.apple.com"
+    - "Mijia Cloud"
+
+dns:
+  enable: true
+  prefer-h3: false
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "time.*.com"
+    - "ntp.*.com"
+    - "+.pool.ntp.org"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "localhost.ptlogin2.qq.com"
+    - "+.stun.*.*"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  direct-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  nameserver:
+    - "https://1.1.1.1/dns-query#Proxy"
+    - "https://8.8.8.8/dns-query#Proxy"
+  nameserver-policy:
+    "rule-set:cn_domain,private_domain":
+      - https://223.5.5.5/dns-query
+      - https://1.12.12.12/dns-query
+
+proxy-providers:
+  VerifiedProvider:
+    type: http
+    url: "https://sub.example-provider.invalid/api/v1/client/subscribe?token=YOUR_SUBSCRIPTION_TOKEN"
+    path: ./profiles/verified-provider.yaml
+    interval: 43200
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/generate_204
+      interval: 300
+      lazy: true
+
+proxy-groups:
+  - name: "Proxy"
+    type: select
+    proxies:
+      - "Auto-Latency"
+      - "Failover"
+      - "Region-HK"
+      - "Region-JP"
+      - "Region-SG"
+      - "Region-US"
+    use:
+      - VerifiedProvider
+
+  - name: "Auto-Latency"
+    type: url-test
+    use:
+      - VerifiedProvider
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 35
+
+  - name: "Failover"
+    type: fallback
+    use:
+      - VerifiedProvider
+    url: https://cp.cloudflare.com/generate_204
+    interval: 240
+
+  - name: "AI-Workstation"
+    type: select
+    proxies:
+      - "Region-US"
+      - "Region-JP"
+      - "Region-SG"
+      - "Proxy"
+
+  - name: "Streaming-Media"
+    type: select
+    proxies:
+      - "Region-HK"
+      - "Region-SG"
+      - "Region-JP"
+      - "Region-US"
+      - "Proxy"
+
+  - name: "Developer-Tools"
+    type: select
+    proxies:
+      - "Auto-Latency"
+      - "Region-JP"
+      - "Region-HK"
+      - "Proxy"
+
+  - name: "Region-HK"
+    type: url-test
+    use: [VerifiedProvider]
+    filter: "(?i)HK|Hong|港"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+
+  - name: "Region-JP"
+    type: url-test
+    use: [VerifiedProvider]
+    filter: "(?i)JP|Japan|Tokyo|Osaka|日"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+
+  - name: "Region-SG"
+    type: url-test
+    use: [VerifiedProvider]
+    filter: "(?i)SG|Singapore|新|狮"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+
+  - name: "Region-US"
+    type: url-test
+    use: [VerifiedProvider]
+    filter: "(?i)US|States|America|美"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+
+rule-providers:
+  private_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    path: ./rules/private.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/private.mrs"
+    interval: 86400
+  ai_non_cn:
+    type: http
+    behavior: domain
+    format: mrs
+    path: ./rules/ai_non_cn.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/category-ai-!cn.mrs"
+    interval: 86400
+  dev_ecosystem:
+    type: http
+    behavior: domain
+    format: mrs
+    path: ./rules/github.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/github.mrs"
+    interval: 86400
+  media_global:
+    type: http
+    behavior: domain
+    format: mrs
+    path: ./rules/netflix.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/netflix.mrs"
+    interval: 86400
+  cn_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    path: ./rules/cn.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geosite/cn.mrs"
+    interval: 86400
+  cn_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    path: ./rules/cn_ip.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geoip/cn.mrs"
+    interval: 86400
+  telegram_cidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    path: ./rules/telegram.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/meta/geo/geoip/telegram.mrs"
+    interval: 86400
+
+rules:
+  - RULE-SET,private_domain,DIRECT
+  - DOMAIN-SUFFIX,cursor.sh,AI-Workstation
+  - DOMAIN-SUFFIX,cursor.com,AI-Workstation
+  - DOMAIN-SUFFIX,claude.ai,AI-Workstation
+  - DOMAIN-SUFFIX,anthropic.com,AI-Workstation
+  - DOMAIN-SUFFIX,chatgpt.com,AI-Workstation
+  - DOMAIN-SUFFIX,openai.com,AI-Workstation
+  - RULE-SET,ai_non_cn,AI-Workstation
+  - RULE-SET,dev_ecosystem,Developer-Tools
+  - RULE-SET,media_global,Streaming-Media
+  - RULE-SET,telegram_cidr,Proxy,no-resolve
+  - RULE-SET,cn_domain,DIRECT
+  - RULE-SET,cn_ip,DIRECT,no-resolve
+  - MATCH,Proxy

@@ -1,0 +1,216 @@
+{
+  "$schema": "https://dailiwiki.com/docs/sing-box-manual/",
+  "log": {
+    "level": "warn",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "doh-overseas",
+        "address": "https://cloudflare-dns.com/dns-query",
+        "address_resolver": "doh-domestic",
+        "detour": "outbound-main",
+        "strategy": "ipv4_only"
+      },
+      {
+        "tag": "doh-domestic",
+        "address": "https://dns.alidns.com/dns-query",
+        "address_subnet": "223.5.5.0/24",
+        "detour": "outbound-direct",
+        "strategy": "ipv4_only"
+      },
+      {
+        "tag": "fakeip-pool",
+        "address": "fakeip"
+      }
+    ],
+    "rules": [
+      {
+        "outbound": "any",
+        "server": "doh-domestic"
+      },
+      {
+        "rule_set": [
+          "srs-geosite-private",
+          "srs-geosite-cn"
+        ],
+        "server": "doh-domestic"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "fakeip-pool",
+        "rewrite_ttl": 1
+      }
+    ],
+    "fakeip": {
+      "enabled": true,
+      "inet4_range": "198.18.0.0/15"
+    },
+    "final": "doh-overseas",
+    "independent_cache": true
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-interface",
+      "interface_name": "dw_tun0",
+      "address": [
+        "172.18.0.1/30"
+      ],
+      "mtu": 1500,
+      "auto_route": true,
+      "strict_route": true,
+      "stack": "mixed"
+    },
+    {
+      "type": "mixed",
+      "tag": "local-mixed",
+      "listen": "127.0.0.1",
+      "listen_port": 2080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "outbound-main",
+      "outbounds": [
+        "outbound-urltest",
+        "sample-anytls-node",
+        "sample-vless-node"
+      ],
+      "default": "outbound-urltest"
+    },
+    {
+      "type": "urltest",
+      "tag": "outbound-urltest",
+      "outbounds": [
+        "sample-anytls-node",
+        "sample-vless-node"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 35
+    },
+    {
+      "type": "selector",
+      "tag": "outbound-ai",
+      "outbounds": [
+        "sample-vless-node",
+        "sample-anytls-node"
+      ],
+      "default": "sample-vless-node"
+    },
+    {
+      "type": "anytls",
+      "tag": "sample-anytls-node",
+      "server": "gateway.provider-sample.invalid",
+      "server_port": 443,
+      "password": "REPLACE_WITH_ANYTLS_CREDENTIAL",
+      "idle_session_check_interval": "30s",
+      "idle_session_timeout": "30s",
+      "min_idle_session": 2,
+      "tls": {
+        "enabled": true,
+        "server_name": "gateway.provider-sample.invalid",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "sample-vless-node",
+      "server": "us-isp.provider-sample.invalid",
+      "server_port": 443,
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "safari"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "REPLACE_WITH_PUBLIC_KEY",
+          "short_id": "abcd0123"
+        }
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "outbound-direct"
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "final": "outbound-main",
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "outbound-direct"
+      },
+      {
+        "domain_suffix": [
+          "claude.ai",
+          "anthropic.com",
+          "chatgpt.com",
+          "openai.com",
+          "cursor.com",
+          "cursor.sh"
+        ],
+        "outbound": "outbound-ai"
+      },
+      {
+        "rule_set": [
+          "srs-geosite-private",
+          "srs-geosite-cn",
+          "srs-geoip-cn"
+        ],
+        "outbound": "outbound-direct"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "srs-geosite-private",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-private.srs",
+        "download_detour": "outbound-main"
+      },
+      {
+        "tag": "srs-geosite-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
+        "download_detour": "outbound-main"
+      },
+      {
+        "tag": "srs-geoip-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
+        "download_detour": "outbound-main"
+      }
+    ]
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "store_fakeip": true
+    }
+  }
+}
