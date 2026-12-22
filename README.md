@@ -7,6 +7,8 @@
 [![Kernel Compatibility](https://img.shields.io/badge/Kernel-Mihomo_%7C_Sing--box_v1.11+-0f766e?style=flat-square)](https://dailiwiki.com/docs/getting-started/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square)](./LICENSE)
 
+[![DailiWiki 全平台图文一步一图配置手册](https://dailiwiki.com/images/covers/home-hero-collage.png)](https://dailiwiki.com/)
+
 ---
 
 ## 目录导航（按操作系统与客户端查阅）
@@ -52,6 +54,8 @@
 | **3. 全家桶不限设备与 AI 原生 ISP 解锁** | **寰宇云 (HYY)** | 针对 Cursor / Claude / ChatGPT 开发者 TUN 环境与 Apple TV 4K 流媒体优化，全系采用 `AnyTLS` 协议 | **全系套餐不限在线设备数且晚高峰不限速**，覆盖美/日/英/德/土/港/台 25+ 高纯净原生 ISP 节点；限定年付小包 ¥79/年（折 ¥6.58/月），1TB 永久不限时包仅 ¥158 | [访问官方注册端 →](https://dailiwiki.com/out/hyy) |
 
 > **iOS 苹果设备补充说明**：国区 App Store 无法直接下载 Shadowrocket。切勿在系统「设置 -> Apple 账户 (iCloud)」中登录来源不明的免费共享账号，以免遭遇恶意锁机。若无海外银行卡注册美区账号，可参阅 [美区 Apple ID 安全指南](https://dailiwiki.com/docs/us-apple-id-guide/) 或通过 [独享美区成品下载号自助通道](https://dailiwiki.com/out/appleid) 获取可改密独享账号后再行登录 App Store 商店下载。
+
+[![iOS 小火箭美区 Apple ID 防锁机与扫码订阅实操图解](https://dailiwiki.com/images/steps/ios-icloud-vs-appstore.png)](https://dailiwiki.com/docs/shadowrocket-tutorial/)
 
 ---
 
