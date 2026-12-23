@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tltl11.github.io/clash-singbox-wiki/sitemap.xml

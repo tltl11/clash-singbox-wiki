@@ -20,7 +20,10 @@
 | **零基础入门** | 全平台通用选型 | [新手快速上手与客户端选型矩阵](https://dailiwiki.com/docs/getting-started/) | 系统代理与 TUN 模式差异、通用订阅导入流程 |
 | **iOS / iPadOS** | **Shadowrocket (小火箭)** | [iOS 小火箭下载、扫码订阅与分流完整手册](https://dailiwiki.com/docs/shadowrocket-tutorial/) | App Store 安全登录下载、HTTPS 订阅拉取与配置按规则分流 |
 | **iOS 账号准备** | **美区 Apple ID** | [美区 Apple ID 获取与防 iCloud 锁机安全规范](https://dailiwiki.com/docs/us-apple-id-guide/) | 商店与系统设置隔离原则、[自助获取独享美区成品号入口](https://dailiwiki.com/out/appleid) |
+| **iOS 防锁必读** | **免费共享号风险** | [免费美区 Apple ID 共享号为什么绝对不能登 iCloud？](https://dailiwiki.com/docs/free-shared-appleid-risk/) | 远程锁死勒索原理拆解与独享可改密成品号实操 |
 | **Windows / macOS** | **Clash Verge Rev** | [Clash Verge Rev 桌面端安装与 TUN 模式配置](https://dailiwiki.com/docs/clash-verge-rev/) | 服务模式授权、虚拟网卡接管、系统代理冲突清理 |
+| **Win / Mac 迁移** | **CFW 停更继任选型** | [Clash for Windows 停更后用什么替代？2027 迁移手册](https://dailiwiki.com/docs/clash-for-windows-alternative/) | Verge Rev 与 Mihomo Party 功能对比及配置无缝迁移 |
+| **macOS 苹果电脑** | **Mac 客户端横评** | [2027 Mac 苹果电脑代理客户端横评与图文配置](https://dailiwiki.com/docs/macos-clash-surge-stash/) | Apple Silicon 原生性能、TUN 功耗与规则分流对比 |
 | **Windows / macOS** | **Mihomo Party** | [Mihomo Party 轻量化配置与 Sub-Store 覆写](https://dailiwiki.com/docs/mihomo-party/) | 零基础界面向导、覆写脚本管理与内核热更新 |
 | **全平台通用** | **Sing-box (SFI / SFA)** | [Sing-box v1.11+ 现代规则集与 AnyTLS 配置手册](https://dailiwiki.com/docs/sing-box-manual/) | 新版 `route.rule_set` 声明式语法、AnyTLS 与 VLESS 出站参数 |
 | **Windows 桌面** | **v2rayN** | [v2rayN 桌面客户端订阅分组与核心切换指南](https://dailiwiki.com/docs/v2rayn-setup/) | Xray / Mihomo / Sing-box 多核心协同与快捷键配置 |
@@ -34,12 +37,16 @@
 
 1. **[节点全部显示 Timeout / 无法上网系统化排查清单](https://dailiwiki.com/docs/fix-timeout-disconnect/)**
    - 涵盖 NTP 时间同步校验、订阅 User-Agent 拦截修复、Windows WinINET 注册表代理残留清理及校园网/移动宽带端口阻断对策。
-2. **[Clash YAML / Sing-box 规则集分流与 DoH + Fake-IP 防 DNS 泄漏架构](https://dailiwiki.com/docs/rule-set-dns/)**
+2. **[订阅链接导入失败、提示 Invalid Config / YAML 解析错误的 6 步修复指南](https://dailiwiki.com/docs/subscription-convert-import-error/)**
+   - 排查旧版客户端不兼容 AnyTLS / Hysteria2 协议字段、Base64 订阅格式混用及编码截断报错。
+3. **[Shadowrocket 小火箭与 Mihomo 配置 ChatGPT / Claude 防封号及 Netflix 4K 分流规则](https://dailiwiki.com/docs/netflix-chatgpt-unlock-rules/)**
+   - 提供可直接导入的 AI 固定纯净节点锁定规则与流媒体独立策略组分流模板。
+4. **[Clash YAML / Sing-box 规则集分流与 DoH + Fake-IP 防 DNS 泄漏架构](https://dailiwiki.com/docs/rule-set-dns/)**
    - 详解 `fake-ip` (`198.18.0.0/15`) 如何消除本地 DNS 往返延迟，以及 `proxy-server-nameserver` 与远程加密 DoH 双栈隔离机制。
-3. **[开发者专区：Claude / ChatGPT / Cursor / Git / SSH 终端代理与防封配置](https://dailiwiki.com/docs/ai-developer-proxy/)**
+5. **[开发者专区：Claude / ChatGPT / Cursor / Git / SSH 终端代理与防封配置](https://dailiwiki.com/docs/ai-developer-proxy/)**
    - 详解终端环境变量、SSH `ProxyCommand`、Cursor IDE `HTTP/2` 兼容设置，以及如何固定纯净原生 ISP 出口规避账号风控。
-4. **[客户端协议兼容性基准与稳定订阅源参考名录](https://dailiwiki.com/docs/verified-providers/)**
-   - 针对 Mihomo、Shadowrocket 与 Sing-box 内核实测无格式报错、原生支持新一代 `AnyTLS` / `VLESS` / `IEPL` 传输的参考接入源。
+6. **[客户端协议兼容性基准与稳定订阅源参考名录](https://dailiwiki.com/docs/verified-providers/)**
+   - 针对 Mihomo、Shadowrocket 与 Sing-box 内核实测无格式报错、原生支持新一代 `AnyTLS` / `VLESS` / `IEPL` 传输的参考接入源（[在线技术索引镜像](https://tltl11.github.io/clash-singbox-wiki/)）。
 
 ---
 

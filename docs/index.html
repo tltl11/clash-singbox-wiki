@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mihomo / Sing-box / Shadowrocket 2027 分流规则集与 DoH 防泄漏技术索引 | DailiWiki 代理百科</title>
+  <meta name="description" content="DailiWiki 代理百科 2027 开源配置技术索引：汇总 Clash Verge Rev、Shadowrocket 小火箭、Mihomo Party、Sing-box v1.11+、v2rayN 与 Clash Meta 全平台图文一步一图教程及防 DNS 泄漏架构。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tltl11.github.io/clash-singbox-wiki/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Mihomo / Sing-box / Shadowrocket 2027 分流规则集与 DoH 防泄漏技术索引",
+    "url": "https://tltl11.github.io/clash-singbox-wiki/",
+    "inLanguage": "zh-CN",
+    "publisher": {
+      "@type": "Organization",
+      "name": "DailiWiki 代理百科",
+      "url": "https://dailiwiki.com/"
+    }
+  }
+  </script>
+  <style>
+    :root { --canvas: #f3f5f9; --paper: #ffffff; --ink: #0f172a; --sub: #334155; --dim: #64748b; --border: #e2e8f0; --teal: #0d9488; --rose: #e11d48; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--canvas); color: var(--sub); line-height: 1.78; }
+    .dw-shell { max-width: 1020px; margin: 0 auto; padding: 36px 20px 72px; }
+    .dw-banner { background: var(--paper); border: 1px solid var(--border); border-radius: 16px; padding: 28px 30px; margin-bottom: 24px; }
+    .dw-pill { display: inline-block; font-size: 12px; font-weight: 600; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 3px 10px; margin-bottom: 10px; }
+    h1 { color: var(--ink); font-size: 26px; margin: 0 0 10px; line-height: 1.35; }
+    h2 { color: var(--ink); font-size: 19px; margin: 28px 0 14px; }
+    a { color: var(--teal); text-decoration: none; font-weight: 600; }
+    a:hover { color: var(--rose); text-decoration: underline; }
+    .dw-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 16px; }
+    .dw-box { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .dw-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+    .dw-box p { margin: 0; font-size: 14px; color: var(--dim); }
+    table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); font-size: 14px; margin: 14px 0 24px; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--ink); font-weight: 600; }
+    .dw-foot { margin-top: 40px; font-size: 13px; color: var(--dim); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="dw-shell">
+    <section class="dw-banner">
+      <span class="dw-pill">DailiWiki 代理百科 · 2027 开源技术索引</span>
+      <h1>Mihomo / Sing-box / Shadowrocket 2027 分流规则集与 DoH 防泄漏技术索引</h1>
+      <p>本静态索引页同步归档开源规则库对应的全平台图文一步一图手册。浏览高清标注步骤截图与放大预览，请访问技术文档总站：<a href="https://dailiwiki.com/">DailiWiki 代理百科 (dailiwiki.com)</a> 或从 <a href="https://dailiwiki.com/docs/getting-started/">2027 新手快速上手与客户端选型矩阵</a> 开始查阅。</p>
+    </section>
+
+    <h2>一、 iOS 苹果端 Shadowrocket 小火箭与美区 Apple ID 安全专题</h2>
+    <div class="dw-cols">
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/shadowrocket-tutorial/">iOS 小火箭 Shadowrocket 图文一步一图下载与扫码订阅配置手册</a></h3>
+        <p>完整图解 App Store 换区下载、HTTPS 订阅添加、配置按规则分流与连通性延迟测试。</p>
+      </article>
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/us-apple-id-guide/">美区 Apple ID 获取与商店安全登录规范</a></h3>
+        <p>详解非国区账号登录 App Store 的标准步骤与免海外信用卡独享成品号准备流程。</p>
+      </article>
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/free-shared-appleid-risk/">2027 免费美区 Apple ID 共享号为什么绝对不能登 iCloud？防锁死原理</a></h3>
+        <p>深度拆解免费公开共享号远程开启查找锁机勒索原理，指导安全隔离或换用独享账号。</p>
+      </article>
+    </div>
+
+    <h2>二、 Windows / macOS / Android 全平台主流开源客户端手册</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>适用操作系统</th>
+          <th>开源客户端名称</th>
+          <th>核心技术焦点</th>
+          <th>在线图文一步一图章节</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Windows / macOS / Linux</td>
+          <td>Clash Verge Rev</td>
+          <td>Mihomo 内核、服务模式授权与 TUN 虚拟网卡接管</td>
+          <td><a href="https://dailiwiki.com/docs/clash-verge-rev/">Clash Verge Rev 安装与 TUN 配置手册</a></td>
+        </tr>
+        <tr>
+          <td>Windows / macOS</td>
+          <td>Clash for Windows 继任迁移</td>
+          <td>CFW 停更后迁移至 Verge Rev 与 Mihomo Party 完整对比</td>
+          <td><a href="https://dailiwiki.com/docs/clash-for-windows-alternative/">2027 Clash for Windows 最佳替代客户端迁移指南</a></td>
+        </tr>
+        <tr>
+          <td>macOS (Apple Silicon / Intel)</td>
+          <td>Mac 代理客户端横评</td>
+          <td>Clash Verge Rev、Mihomo Party 与 Sing-box 内存功耗及分流对比</td>
+          <td><a href="https://dailiwiki.com/docs/macos-clash-surge-stash/">2027 Mac 苹果电脑代理客户端横评与选型手册</a></td>
+        </tr>
+        <tr>
+          <td>Windows / macOS</td>
+          <td>Mihomo Party</td>
+          <td>内置 Sub-Store 多订阅合并与 YAML 规则覆写模块化管理</td>
+          <td><a href="https://dailiwiki.com/docs/mihomo-party/">Mihomo Party 轻量化配置与覆写指南</a></td>
+        </tr>
+        <tr>
+          <td>Windows / macOS / iOS / Android</td>
+          <td>Sing-box v1.11+</td>
+          <td>新一代声明式 SRS 远程二进制规则集与 AnyTLS 协议出站配置</td>
+          <td><a href="https://dailiwiki.com/docs/sing-box-manual/">Sing-box v1.11+ 现代规则集与 AnyTLS 手册</a></td>
+        </tr>
+        <tr>
+          <td>Windows 10 / 11</td>
+          <td>v2rayN v7</td>
+          <td>Xray / Mihomo / Sing-box 多核心热切换与底栏自动系统代理</td>
+          <td><a href="https://dailiwiki.com/docs/v2rayn-setup/">v2rayN v7 订阅分组与核心切换图文教程</a></td>
+        </tr>
+        <tr>
+          <td>Android / HarmonyOS</td>
+          <td>Clash Meta for Android</td>
+          <td>国产系统电池无限制保活、始终开启 VPN 与防杀后台断流</td>
+          <td><a href="https://dailiwiki.com/docs/clash-meta-android/">Android Clash Meta 配置与后台防断流教程</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>三、 AI/流媒体分流规则、协议兼容性与连接报错排障专题</h2>
+    <div class="dw-cols">
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/netflix-chatgpt-unlock-rules/">小火箭与 Mihomo 配置 ChatGPT / Claude 防封及 Netflix 4K 分流规则</a></h3>
+        <p>提供可直接复用的 AI 固定原生节点锁定规则片段与流媒体独立策略组配置。</p>
+      </article>
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/ai-developer-proxy/">开发者专区：Claude / Cursor / Git / SSH 终端 TUN 代理与防封指南</a></h3>
+        <p>涵盖 Cursor disableHttp2、终端环境变量、SSH ProxyCommand 与纯净 ISP 出口选择。</p>
+      </article>
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/rule-set-dns/">Clash YAML 规则集与 Fake-IP + 加密 DoH 防 DNS 泄漏架构</a></h3>
+        <p>图解 198.18.0.1/16 Fake-IP 零延迟映射与国内/海外双栈 DoH 隔离解析原理。</p>
+      </article>
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/fix-timeout-disconnect/">节点全部显示 Timeout 超时与无法上网 4 步系统化排查清单</a></h3>
+        <p>快速定位 NTP 系统时间偏差、订阅 UA 拦截、注册表代理冲突与递归 DNS 死锁。</p>
+      </article>
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/subscription-convert-import-error/">订阅链接导入失败、提示 Invalid Config / YAML 解析错误 6 步修复</a></h3>
+        <p>解决旧版内核不识别 AnyTLS / Hysteria2 字段导致的导入报错与订阅转换问题。</p>
+      </article>
+      <article class="dw-box">
+        <h3><a href="https://dailiwiki.com/docs/verified-providers/">2027 客户端协议兼容性基准与稳定 AnyTLS / IEPL 订阅源名录</a></h3>
+        <p>汇总通过四大客户端零报错握手测试的多设备不限时、IEPL 低延迟与原生 ISP 接入源。</p>
+      </article>
+    </div>
+
+    <footer class="dw-foot">
+      <p>开源配置库：<a href="https://github.com/tltl11/clash-singbox-wiki">github.com/tltl11/clash-singbox-wiki</a> · <a href="https://dailiwiki.com/about-wiki/">关于 DailiWiki 编写规范</a> · <a href="https://dailiwiki.com/terms/">使用条款与免责声明</a></p>
+    </footer>
+  </div>
+</body>
+</html>
