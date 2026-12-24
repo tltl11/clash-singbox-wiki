@@ -20,6 +20,9 @@
 | **零基础入门** | 全平台通用选型 | [新手快速上手与客户端选型矩阵](https://dailiwiki.com/docs/getting-started/) | 系统代理与 TUN 模式差异、通用订阅导入流程 |
 | **iOS / iPadOS** | **Shadowrocket (小火箭)** | [iOS 小火箭下载、扫码订阅与分流完整手册](https://dailiwiki.com/docs/shadowrocket-tutorial/) | App Store 安全登录下载、HTTPS 订阅拉取与配置按规则分流 |
 | **iOS 账号准备** | **美区 Apple ID** | [美区 Apple ID 获取与防 iCloud 锁机安全规范](https://dailiwiki.com/docs/us-apple-id-guide/) | 商店与系统设置隔离原则、[自助获取独享美区成品号入口](https://dailiwiki.com/out/appleid) |
+| **iOS 报错修复** | **iTunes 未激活弹窗** | [此 Apple ID 尚未在 iTunes Store 使用过解决手册](https://dailiwiki.com/docs/apple-id-not-used-itunes-fix/) | 检查账单信息免卡修复与已激活独享成品号直通方案 |
+| **iOS 封号修复** | **账户在商店被禁用** | [账户已在 App Store 和 iTunes 中被禁用处理方案](https://dailiwiki.com/docs/apple-id-disabled-appstore-fix/) | 风控触发排查、官方申诉与零风控美区独享号替代 |
+| **iOS 充值避坑** | **礼品卡/兑换码风险** | [2027 美区礼品卡与小火箭兑换码封号避坑指南](https://dailiwiki.com/docs/shadowrocket-redeem-giftcard-risk/) | 黑卡兑换码连坐封号解析与独享成品号成本对比 |
 | **iOS 防锁必读** | **免费共享号风险** | [免费美区 Apple ID 共享号为什么绝对不能登 iCloud？](https://dailiwiki.com/docs/free-shared-appleid-risk/) | 远程锁死勒索原理拆解与独享可改密成品号实操 |
 | **Windows / macOS** | **Clash Verge Rev** | [Clash Verge Rev 桌面端安装与 TUN 模式配置](https://dailiwiki.com/docs/clash-verge-rev/) | 服务模式授权、虚拟网卡接管、系统代理冲突清理 |
 | **Win / Mac 迁移** | **CFW 停更继任选型** | [Clash for Windows 停更后用什么替代？2027 迁移手册](https://dailiwiki.com/docs/clash-for-windows-alternative/) | Verge Rev 与 Mihomo Party 功能对比及配置无缝迁移 |
@@ -44,8 +47,10 @@
 4. **[Clash YAML / Sing-box 规则集分流与 DoH + Fake-IP 防 DNS 泄漏架构](https://dailiwiki.com/docs/rule-set-dns/)**
    - 详解 `fake-ip` (`198.18.0.0/15`) 如何消除本地 DNS 往返延迟，以及 `proxy-server-nameserver` 与远程加密 DoH 双栈隔离机制。
 5. **[开发者专区：Claude / ChatGPT / Cursor / Git / SSH 终端代理与防封配置](https://dailiwiki.com/docs/ai-developer-proxy/)**
-   - 详解终端环境变量、SSH `ProxyCommand`、Cursor IDE `HTTP/2` 兼容设置，以及如何固定纯净原生 ISP 出口规避账号风控。
-6. **[客户端协议兼容性基准与稳定订阅源参考名录](https://dailiwiki.com/docs/verified-providers/)**
+   - 详解终端环境变量、SSH `ProxyCommand`、Cursor IDE `HTTP/2` 兼容设置，以及如何固定纯净原生 ISP 出口规避账号风控（另见 [Cursor 连接慢与 Tab 补全超时专项配置](https://dailiwiki.com/docs/cursor-pro-slow-proxy-tun/) 与 [Claude Account Disabled 原生 IP 链式防封手册](https://dailiwiki.com/docs/claude-account-disabled-ip-guide/)）。
+6. **[TikTok 0 播放排查、商业 VPN 迁移与 Telegram 连接中修复](https://dailiwiki.com/docs/tiktok-zero-views-network-setup/)**
+   - 涵盖 [TikTok 全局 TUN 与防 DNS/WebRTC 泄漏配置](https://dailiwiki.com/docs/tiktok-zero-views-network-setup/)、[从快连 VPN / ExpressVPN 迁移到 Clash Verge Rev 与小火箭](https://dailiwiki.com/docs/letsvpn-expressvpn-to-clash-migration/) 及 [Telegram 一直显示连接中 Connecting 本地 SOCKS5 秒通指南](https://dailiwiki.com/docs/telegram-connecting-proxy-fix/)。
+7. **[客户端协议兼容性基准与稳定订阅源参考名录](https://dailiwiki.com/docs/verified-providers/)**
    - 针对 Mihomo、Shadowrocket 与 Sing-box 内核实测无格式报错、原生支持新一代 `AnyTLS` / `VLESS` / `IEPL` 传输的参考接入源（[在线技术索引镜像](https://tltl11.github.io/clash-singbox-wiki/)）。
 
 ---
